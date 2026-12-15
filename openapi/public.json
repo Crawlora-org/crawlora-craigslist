@@ -1,0 +1,2221 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "craigslist.AppliedArea": {
+      "properties": {
+        "city": {
+          "type": "string"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "lat": {
+          "type": "number"
+        },
+        "lon": {
+          "type": "number"
+        },
+        "radius": {
+          "description": "RadiusMiles is the search radius the upstream used around the center.",
+          "type": "number"
+        },
+        "slug": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "craigslist.Area": {
+      "properties": {
+        "group": {
+          "example": "US",
+          "type": "string"
+        },
+        "name": {
+          "example": "SF bay area",
+          "type": "string"
+        },
+        "region": {
+          "example": "California",
+          "type": "string"
+        },
+        "slug": {
+          "example": "sfbay",
+          "type": "string"
+        },
+        "url": {
+          "example": "https://www.craigslist.org/area/sfbay",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "craigslist.AreasResponse": {
+      "properties": {
+        "areas": {
+          "items": {
+            "$ref": "#/definitions/craigslist.Area"
+          },
+          "type": "array"
+        },
+        "groups": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "craigslist.Attribute": {
+      "properties": {
+        "filter_value": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "craigslist.CategoriesResponse": {
+      "properties": {
+        "area": {
+          "type": "string"
+        },
+        "excluded": {
+          "description": "Excluded lists home-page surfaces that are not searchable categories.",
+          "items": {
+            "$ref": "#/definitions/craigslist.ExcludedSurface"
+          },
+          "type": "array"
+        },
+        "sections": {
+          "items": {
+            "$ref": "#/definitions/craigslist.Section"
+          },
+          "type": "array"
+        },
+        "total_categories": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "craigslist.Category": {
+      "properties": {
+        "id": {
+          "example": "bia",
+          "type": "string"
+        },
+        "name": {
+          "example": "bikes",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "craigslist.CategoryCountsResponse": {
+      "properties": {
+        "area": {
+          "type": "string"
+        },
+        "area_id": {
+          "type": "integer"
+        },
+        "query": {
+          "type": "string"
+        },
+        "sections": {
+          "items": {
+            "$ref": "#/definitions/craigslist.CountSection"
+          },
+          "type": "array"
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "craigslist.CategoryFiltersResponse": {
+      "properties": {
+        "area": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string"
+        },
+        "filters": {
+          "items": {
+            "$ref": "#/definitions/craigslist.Filter"
+          },
+          "type": "array"
+        },
+        "hubs": {
+          "items": {
+            "$ref": "#/definitions/craigslist.Hub"
+          },
+          "type": "array"
+        },
+        "sorts": {
+          "items": {
+            "$ref": "#/definitions/craigslist.Choice"
+          },
+          "type": "array"
+        },
+        "title": {
+          "type": "string"
+        },
+        "total_result_count": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "craigslist.Choice": {
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "craigslist.CountCategory": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "id": {
+          "example": "bia",
+          "type": "string"
+        },
+        "label": {
+          "example": "bikes",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "craigslist.CountSection": {
+      "properties": {
+        "categories": {
+          "items": {
+            "$ref": "#/definitions/craigslist.CountCategory"
+          },
+          "type": "array"
+        },
+        "count": {
+          "type": "integer"
+        },
+        "id": {
+          "example": "sss",
+          "type": "string"
+        },
+        "label": {
+          "example": "for sale",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "craigslist.Crumb": {
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "craigslist.ExcludedSurface": {
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "craigslist.Filter": {
+      "properties": {
+        "autocomplete": {
+          "type": "string"
+        },
+        "children": {
+          "items": {
+            "$ref": "#/definitions/craigslist.Filter"
+          },
+          "type": "array"
+        },
+        "label": {
+          "example": "sold by",
+          "type": "string"
+        },
+        "max_name": {
+          "type": "string"
+        },
+        "min_name": {
+          "type": "string"
+        },
+        "name": {
+          "example": "purveyor",
+          "type": "string"
+        },
+        "options": {
+          "items": {
+            "$ref": "#/definitions/craigslist.FilterOption"
+          },
+          "type": "array"
+        },
+        "type": {
+          "example": "select",
+          "type": "string"
+        },
+        "value": {
+          "example": "1",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "craigslist.FilterOption": {
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "craigslist.Hub": {
+      "properties": {
+        "label": {
+          "example": "e-bikes",
+          "type": "string"
+        },
+        "name": {
+          "example": "e-bikes",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "craigslist.HubsResponse": {
+      "properties": {
+        "area": {
+          "example": "sfbay",
+          "type": "string"
+        },
+        "area_abbreviation": {
+          "example": "sfo",
+          "type": "string"
+        },
+        "area_id": {
+          "example": 1,
+          "type": "integer"
+        },
+        "categories": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "hubs": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "other_urls": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "craigslist.LikelyCategoriesResponse": {
+      "properties": {
+        "area": {
+          "type": "string"
+        },
+        "categories": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "query": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "craigslist.Listing": {
+      "properties": {
+        "category_number": {
+          "description": "CategoryNumber is the third element of the upstream positional item,\nreturned as Craigslist numbers it (146 for cars and trucks, 1 for\napartments in the fixtures). It is not the category abbreviation.",
+          "example": 146,
+          "type": "integer"
+        },
+        "compensation": {
+          "type": "string"
+        },
+        "employer": {
+          "type": "string"
+        },
+        "extra_values": {
+          "description": "ExtraValues are the bare scalar elements between the typed groups\n(small negative integers on job listings), in upstream order and\nunmapped.",
+          "items": {},
+          "type": "array"
+        },
+        "id": {
+          "example": "7996820775",
+          "type": "string"
+        },
+        "image_color_code": {
+          "description": "ImageColorCode is the sixth element of the item, the thumbnail's\nplaceholder colour code (for example 0fe0bq), as Craigslist prints it.",
+          "example": "0fe0bq",
+          "type": "string"
+        },
+        "images": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "lat": {
+          "type": "number"
+        },
+        "location": {
+          "type": "string"
+        },
+        "lon": {
+          "type": "number"
+        },
+        "neighborhood": {
+          "example": "san rafael",
+          "type": "string"
+        },
+        "odometer": {
+          "type": "integer"
+        },
+        "posted_at": {
+          "example": "2026-11-15T11:00:00Z",
+          "type": "string"
+        },
+        "price": {
+          "type": "number"
+        },
+        "price_text": {
+          "type": "string"
+        },
+        "raw_attributes": {
+          "additionalProperties": {
+            "items": {},
+            "type": "array"
+          },
+          "type": "object"
+        },
+        "subarea": {
+          "description": "Subarea is the subarea abbreviation (for example nby, sby) the item's\nlocation head points to in the decode block's locations table, and\nNeighborhood the neighborhood name its third head field points to in the\ndecode block's neighborhoods table. Both are empty when Craigslist sends\nno index.",
+          "example": "nby",
+          "type": "string"
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "uuid": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "craigslist.Location": {
+      "properties": {
+        "area_id": {
+          "example": 3,
+          "type": "integer"
+        },
+        "area_slug": {
+          "example": "newyork",
+          "type": "string"
+        },
+        "city": {
+          "example": "Brooklyn",
+          "type": "string"
+        },
+        "country": {
+          "example": "US",
+          "type": "string"
+        },
+        "lat": {
+          "type": "number"
+        },
+        "lon": {
+          "type": "number"
+        },
+        "postal": {
+          "example": "11202",
+          "type": "string"
+        },
+        "radius": {
+          "type": "number"
+        },
+        "region": {
+          "example": "NY",
+          "type": "string"
+        },
+        "subarea_id": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "craigslist.LocationsResponse": {
+      "properties": {
+        "locations": {
+          "items": {
+            "$ref": "#/definitions/craigslist.Location"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "craigslist.NearbyPostal": {
+      "properties": {
+        "area": {
+          "example": "sfbay",
+          "type": "string"
+        },
+        "area_id": {
+          "example": 1,
+          "type": "integer"
+        },
+        "city": {
+          "example": "San Francisco",
+          "type": "string"
+        },
+        "country": {
+          "example": "US",
+          "type": "string"
+        },
+        "distance_miles": {
+          "example": 0.023,
+          "type": "number"
+        },
+        "hostname": {
+          "example": "sfbay.craigslist.org",
+          "type": "string"
+        },
+        "lat": {
+          "type": "number"
+        },
+        "lon": {
+          "type": "number"
+        },
+        "postal": {
+          "example": "94142",
+          "type": "string"
+        },
+        "radius_miles": {
+          "example": 1,
+          "type": "number"
+        },
+        "region": {
+          "example": "CA",
+          "type": "string"
+        },
+        "subarea_id": {
+          "example": 1,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "craigslist.NearbyPostalResponse": {
+      "properties": {
+        "lat": {
+          "type": "number"
+        },
+        "lon": {
+          "type": "number"
+        },
+        "postals": {
+          "items": {
+            "$ref": "#/definitions/craigslist.NearbyPostal"
+          },
+          "type": "array"
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "craigslist.NewPosting": {
+      "properties": {
+        "id": {
+          "example": "4frSFV4a1afzRnjJ4tM91b",
+          "type": "string"
+        },
+        "slug": {
+          "example": "fairfax-pretty-22-25ft-boat-trailer",
+          "type": "string"
+        },
+        "url": {
+          "example": "https://www.craigslist.org/view/d/fairfax-pretty-22-25ft-boat-trailer/4frSFV4a1afzRnjJ4tM91b",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "craigslist.NewPostingsFile": {
+      "properties": {
+        "area": {
+          "example": "sfbay",
+          "type": "string"
+        },
+        "area_abbreviation": {
+          "example": "sfo",
+          "type": "string"
+        },
+        "date": {
+          "example": "2026-11-28",
+          "type": "string"
+        },
+        "last_modified": {
+          "example": "2026-11-28",
+          "type": "string"
+        },
+        "section": {
+          "example": "sss",
+          "type": "string"
+        },
+        "section_name": {
+          "example": "for sale",
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "craigslist.NewPostingsIndexResponse": {
+      "properties": {
+        "date": {
+          "example": "2026-11-28",
+          "type": "string"
+        },
+        "days_ago": {
+          "type": "integer"
+        },
+        "files": {
+          "items": {
+            "$ref": "#/definitions/craigslist.NewPostingsFile"
+          },
+          "type": "array"
+        },
+        "sections": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "total": {
+          "type": "integer"
+        },
+        "window_end": {
+          "example": "2026-11-29",
+          "type": "string"
+        },
+        "window_start": {
+          "example": "2026-10-31",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "craigslist.NewPostingsResponse": {
+      "properties": {
+        "area": {
+          "example": "sfbay",
+          "type": "string"
+        },
+        "area_abbreviation": {
+          "example": "sfo",
+          "type": "string"
+        },
+        "area_id": {
+          "example": 1,
+          "type": "integer"
+        },
+        "date": {
+          "example": "2026-11-28",
+          "type": "string"
+        },
+        "has_more": {
+          "type": "boolean"
+        },
+        "limit": {
+          "type": "integer"
+        },
+        "next_offset": {
+          "type": "integer"
+        },
+        "offset": {
+          "type": "integer"
+        },
+        "postings": {
+          "items": {
+            "$ref": "#/definitions/craigslist.NewPosting"
+          },
+          "type": "array"
+        },
+        "section": {
+          "example": "sss",
+          "type": "string"
+        },
+        "section_name": {
+          "example": "for sale",
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "total": {
+          "type": "integer"
+        },
+        "upstream_cap_reached": {
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "craigslist.PostingResponse": {
+      "properties": {
+        "address": {
+          "type": "string"
+        },
+        "attributes": {
+          "items": {
+            "$ref": "#/definitions/craigslist.Attribute"
+          },
+          "type": "array"
+        },
+        "breadcrumbs": {
+          "items": {
+            "$ref": "#/definitions/craigslist.Crumb"
+          },
+          "type": "array"
+        },
+        "currency": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "images": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "lat": {
+          "type": "number"
+        },
+        "location": {
+          "type": "string"
+        },
+        "lon": {
+          "type": "number"
+        },
+        "posted_at": {
+          "type": "string"
+        },
+        "price": {
+          "type": "number"
+        },
+        "price_text": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "updated_at": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "uuid": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "craigslist.SearchResponse": {
+      "properties": {
+        "applied_params": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "AppliedParams are the request parameters the upstream echoed; a filter you\nsent that is missing here was ignored.",
+          "type": "object"
+        },
+        "area": {
+          "$ref": "#/definitions/craigslist.AppliedArea"
+        },
+        "canonical_url": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string"
+        },
+        "ignored_params": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "listings": {
+          "items": {
+            "$ref": "#/definitions/craigslist.Listing"
+          },
+          "type": "array"
+        },
+        "returned": {
+          "type": "integer"
+        },
+        "sort": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "total_result_count": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "craigslist.Section": {
+      "properties": {
+        "categories": {
+          "items": {
+            "$ref": "#/definitions/craigslist.Category"
+          },
+          "type": "array"
+        },
+        "id": {
+          "example": "sss",
+          "type": "string"
+        },
+        "name": {
+          "example": "for sale",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "craigslist.SuggestResponse": {
+      "properties": {
+        "locations": {
+          "items": {
+            "$ref": "#/definitions/craigslist.Location"
+          },
+          "type": "array"
+        },
+        "query": {
+          "type": "string"
+        },
+        "suggestions": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "type": {
+          "example": "search",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "craigslist.areasResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/craigslist.AreasResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "craigslist.categoriesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/craigslist.CategoriesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "craigslist.categoryCountsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/craigslist.CategoryCountsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "craigslist.categoryFiltersResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/craigslist.CategoryFiltersResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "craigslist.hubsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/craigslist.HubsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "craigslist.likelyCategoriesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/craigslist.LikelyCategoriesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "craigslist.locationsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/craigslist.LocationsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "craigslist.nearbyPostalResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/craigslist.NearbyPostalResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "craigslist.newPostingsIndexResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/craigslist.NewPostingsIndexResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "craigslist.newPostingsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/craigslist.NewPostingsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "craigslist.postingResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/craigslist.PostingResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "craigslist.searchResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/craigslist.SearchResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "craigslist.suggestResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/craigslist.SuggestResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/craigslist/areas": {
+      "get": {
+        "description": "Lists every Craigslist regional site (about 700) from the worldwide sites page with its slug, name, state or country heading and geographic group (US, Canada, Europe, Asia/Pacific/Middle East, Oceania, Latin America, Africa). The slug is the area value craigslist_search and craigslist_category_filters take. Filter by group, heading or name text.",
+        "operationId": "craigslist-areas",
+        "parameters": [
+          {
+            "description": "Geographic group",
+            "enum": [
+              "US",
+              "Canada",
+              "Europe",
+              "Asia/Pacific/Middle East",
+              "Oceania",
+              "Latin America",
+              "Africa"
+            ],
+            "in": "query",
+            "name": "group",
+            "type": "string"
+          },
+          {
+            "description": "State, province or country heading, case-insensitive",
+            "in": "query",
+            "name": "region",
+            "type": "string",
+            "x-example": "California"
+          },
+          {
+            "description": "Text that must appear in the area name or slug",
+            "in": "query",
+            "name": "q",
+            "type": "string",
+            "x-example": "york"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/craigslist.areasResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Craigslist areas",
+        "tags": [
+          "craigslist"
+        ]
+      }
+    },
+    "/craigslist/categories": {
+      "get": {
+        "description": "Lists the Craigslist section and category taxonomy read live from an area's home page: seven sections (community, services, housing, for sale, jobs, gigs, resumes) holding 131 leaf categories, each with the id craigslist_search takes as category. The discussion-forums link is reported under excluded because it is a separate site.",
+        "operationId": "craigslist-categories",
+        "parameters": [
+          {
+            "default": "sfbay",
+            "description": "Area slug from craigslist_areas",
+            "in": "query",
+            "name": "area",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/craigslist.categoriesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Craigslist categories",
+        "tags": [
+          "craigslist"
+        ]
+      }
+    },
+    "/craigslist/category-counts": {
+      "get": {
+        "description": "Returns how many postings match a query in each Craigslist section and category of an area, the same per-category counts the site shows beside its search box. Use it to see where a query has results before calling craigslist_search with a category. Optionally count around a postal code or lat and lon with a radius, or within one subarea.",
+        "operationId": "craigslist-category-counts",
+        "parameters": [
+          {
+            "description": "Area slug from craigslist_areas",
+            "in": "query",
+            "name": "area",
+            "required": true,
+            "type": "string",
+            "x-example": "sfbay"
+          },
+          {
+            "description": "Search text to count matches for",
+            "in": "query",
+            "name": "q",
+            "required": true,
+            "type": "string",
+            "x-example": "bicycle"
+          },
+          {
+            "description": "Postal or ZIP code to count around",
+            "in": "query",
+            "name": "postal",
+            "type": "string",
+            "x-example": "10001"
+          },
+          {
+            "description": "Latitude to count around; requires lon",
+            "in": "query",
+            "name": "lat",
+            "type": "number"
+          },
+          {
+            "description": "Longitude to count around; requires lat",
+            "in": "query",
+            "name": "lon",
+            "type": "number"
+          },
+          {
+            "description": "Radius in miles around postal or lat and lon",
+            "in": "query",
+            "maximum": 10000,
+            "minimum": 1,
+            "name": "search_distance",
+            "type": "integer"
+          },
+          {
+            "description": "Subarea abbreviation from the subarea filter of craigslist_category_filters",
+            "in": "query",
+            "name": "subarea",
+            "type": "string",
+            "x-example": "nby"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/craigslist.categoryCountsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Count Craigslist matches per category",
+        "tags": [
+          "craigslist"
+        ]
+      }
+    },
+    "/craigslist/category-filters": {
+      "get": {
+        "description": "Returns the complete filter schema of one Craigslist category or hub exactly as its search page declares it: every filter with its request parameter name, label, type (select, multi, boolean, range, text or group), every option value, the two parameter names of range filters (such as min_bedrooms and max_bedrooms), nested group members, the sort options and the category's hub names (sub-category pages such as e-bikes, which are also valid category values). Use the names and values it returns as extra query parameters of craigslist_search. Subarea options differ by area.",
+        "operationId": "craigslist-category-filters",
+        "parameters": [
+          {
+            "description": "Category id from craigslist_categories or a hub name",
+            "in": "query",
+            "name": "category",
+            "required": true,
+            "type": "string",
+            "x-example": "bia"
+          },
+          {
+            "default": "sfbay",
+            "description": "Area slug from craigslist_areas",
+            "in": "query",
+            "name": "area",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/craigslist.categoryFiltersResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List a Craigslist category's filters",
+        "tags": [
+          "craigslist"
+        ]
+      }
+    },
+    "/craigslist/hubs": {
+      "get": {
+        "description": "Returns the complete category abbreviations and hub names one Craigslist area offers, read from the area's categories-and-hubs sitemap (sitemap-categories-and-hubs-area-{abbr}.xml, which the site advertises in robots.txt). categories holds about 130 abbreviations such as sss or bia; hubs holds the area's named sub-category search pages such as e-bikes or mountain-bikes (about 90 in sfbay, fewer in small areas). Every value is a valid category for craigslist_search and craigslist_category_filters. area is required, so each call covers one area.",
+        "operationId": "craigslist-hubs",
+        "parameters": [
+          {
+            "description": "Area slug from craigslist_areas",
+            "in": "query",
+            "name": "area",
+            "required": true,
+            "type": "string",
+            "x-example": "sfbay"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/craigslist.hubsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List every category and hub of one Craigslist area",
+        "tags": [
+          "craigslist"
+        ]
+      }
+    },
+    "/craigslist/likely-categories": {
+      "get": {
+        "description": "Returns the category ids the Craigslist search box proposes for a query in an area, for example sss for a bicycle query. The ids are values of the category parameter of craigslist_search and appear in craigslist_categories. An empty list is a valid answer.",
+        "operationId": "craigslist-likely-categories",
+        "parameters": [
+          {
+            "description": "Area slug from craigslist_areas",
+            "in": "query",
+            "name": "area",
+            "required": true,
+            "type": "string",
+            "x-example": "sfbay"
+          },
+          {
+            "description": "Search text to classify",
+            "in": "query",
+            "name": "q",
+            "required": true,
+            "type": "string",
+            "x-example": "bicycle"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/craigslist.likelyCategoriesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Find likely Craigslist categories for a query",
+        "tags": [
+          "craigslist"
+        ]
+      }
+    },
+    "/craigslist/locations": {
+      "get": {
+        "description": "Resolves a latitude and longitude to the Craigslist area and subarea that serve it, with the nearest city, state or country code, postal code and search radius. The area_slug is the area value of craigslist_search and the other Craigslist tools.",
+        "operationId": "craigslist-locations",
+        "parameters": [
+          {
+            "description": "Latitude",
+            "in": "query",
+            "maximum": 90,
+            "minimum": -90,
+            "name": "lat",
+            "required": true,
+            "type": "number",
+            "x-example": 40.7
+          },
+          {
+            "description": "Longitude",
+            "in": "query",
+            "maximum": 180,
+            "minimum": -180,
+            "name": "lon",
+            "required": true,
+            "type": "number",
+            "x-example": -74
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/craigslist.locationsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Resolve a point to a Craigslist area",
+        "tags": [
+          "craigslist"
+        ]
+      }
+    },
+    "/craigslist/nearby-postal": {
+      "get": {
+        "description": "Returns the postal codes closest to a latitude and longitude, nearest first, each with its city, region, country, distance and radius in miles and the Craigslist area and subarea that serve it (read from the site's codegeo lookup). A point Craigslist has no coverage for returns an empty list. Use a returned postal as the postal parameter of craigslist_search and craigslist_category_counts, and the area slug to scope other calls.",
+        "operationId": "craigslist-nearby-postal",
+        "parameters": [
+          {
+            "description": "Latitude, -90 to 90",
+            "in": "query",
+            "name": "lat",
+            "required": true,
+            "type": "number",
+            "x-example": 37.7749
+          },
+          {
+            "description": "Longitude, -180 to 180",
+            "in": "query",
+            "name": "lon",
+            "required": true,
+            "type": "number",
+            "x-example": -122.4194
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/craigslist.nearbyPostalResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List the postal codes nearest a point on Craigslist",
+        "tags": [
+          "craigslist"
+        ]
+      }
+    },
+    "/craigslist/new-postings": {
+      "get": {
+        "description": "Returns the posting URLs one Craigslist area published in one section on one day, read from the daily postings feed the site advertises in robots.txt (sitemap-postings-{date}-{area}-{section}.xml). Each item has the posting id, slug and URL, which craigslist_posting accepts. area, section and one day (date, or days_ago counted back from the current UTC day) are all required: one area, one section and one day per call, with no all-areas fan-out. The feed keeps today and the 29 days before it (UTC days); craigslist_new_postings_index returns that window and the area and section files that exist for a day. A file lists at most 25,000 postings (upstream_cap_reached marks a full one); page through it with limit and offset. An area without postings in that section that day, or a day just past either edge of the window, is a not-found error; a date further outside the window is rejected as an invalid parameter.",
+        "operationId": "craigslist-new-postings",
+        "parameters": [
+          {
+            "description": "Area slug from craigslist_areas",
+            "in": "query",
+            "name": "area",
+            "required": true,
+            "type": "string",
+            "x-example": "sfbay"
+          },
+          {
+            "description": "Feed section: bbb services, ccc community, eee event calendar, ggg gigs, hhh housing, jjj jobs, rrr resumes, sss for sale",
+            "enum": [
+              "bbb",
+              "ccc",
+              "eee",
+              "ggg",
+              "hhh",
+              "jjj",
+              "rrr",
+              "sss"
+            ],
+            "in": "query",
+            "name": "section",
+            "required": true,
+            "type": "string",
+            "x-example": "sss"
+          },
+          {
+            "description": "Feed day, YYYY-MM-DD (UTC), within the window craigslist_new_postings_index returns; required unless days_ago is set",
+            "in": "query",
+            "name": "date",
+            "type": "string",
+            "x-example": "2026-11-28"
+          },
+          {
+            "description": "Alternative to date: the UTC day this many days ago (0 is today and still filling); pass date or days_ago, not both",
+            "in": "query",
+            "maximum": 29,
+            "minimum": 0,
+            "name": "days_ago",
+            "type": "integer"
+          },
+          {
+            "default": 100,
+            "description": "Postings to return",
+            "in": "query",
+            "maximum": 1000,
+            "minimum": 1,
+            "name": "limit",
+            "type": "integer"
+          },
+          {
+            "default": 0,
+            "description": "Postings to skip; use next_offset to page",
+            "in": "query",
+            "maximum": 24999,
+            "minimum": 0,
+            "name": "offset",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/craigslist.newPostingsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List one day's new Craigslist postings for an area and section",
+        "tags": [
+          "craigslist"
+        ]
+      }
+    },
+    "/craigslist/new-postings/index": {
+      "get": {
+        "description": "Returns one daily index of the Craigslist postings feed: its date, the feed's current window (window_start to window_end, today and the 29 days before it in UTC days), the section codes, and every area and section file that exists for that day with the area slug, area abbreviation, section and file URL. days_ago picks the index (0 is today). Filter by area and section to check whether craigslist_new_postings has a file before calling it.",
+        "operationId": "craigslist-new-postings-index",
+        "parameters": [
+          {
+            "default": 0,
+            "description": "Daily index to read, 0 (today) to 29",
+            "in": "query",
+            "maximum": 29,
+            "minimum": 0,
+            "name": "days_ago",
+            "type": "integer"
+          },
+          {
+            "description": "Area slug from craigslist_areas; keeps only that area's files",
+            "in": "query",
+            "name": "area",
+            "type": "string",
+            "x-example": "sfbay"
+          },
+          {
+            "description": "Feed section; keeps only that section's files",
+            "enum": [
+              "bbb",
+              "ccc",
+              "eee",
+              "ggg",
+              "hhh",
+              "jjj",
+              "rrr",
+              "sss"
+            ],
+            "in": "query",
+            "name": "section",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/craigslist.newPostingsIndexResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List the files of one day of the Craigslist postings feed",
+        "tags": [
+          "craigslist"
+        ]
+      }
+    },
+    "/craigslist/posting": {
+      "get": {
+        "description": "Returns one Craigslist posting by URL (or slug and uuid) as returned by craigslist_search: id, title, price and currency, location, street address when shown, posted and updated times, coordinates, description, images, the attribute rows (condition, odometer, bedrooms and so on, each with its filter name and filter value) and breadcrumbs. Reply, contact and email-relay details are never read or returned. An expired or removed posting is a 404.",
+        "operationId": "craigslist-posting",
+        "parameters": [
+          {
+            "description": "A craigslist.org posting URL from craigslist_search; use this or slug and uuid",
+            "in": "query",
+            "name": "url",
+            "type": "string",
+            "x-example": "https://www.craigslist.org/view/d/santa-rosa-vintage-stumpjumper/57NdefX5WqR5MLB4YfdWWU"
+          },
+          {
+            "description": "Posting slug from craigslist_search; give with uuid",
+            "in": "query",
+            "name": "slug",
+            "type": "string"
+          },
+          {
+            "description": "Posting uuid from craigslist_search; give with slug",
+            "in": "query",
+            "name": "uuid",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/craigslist.postingResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Craigslist posting",
+        "tags": [
+          "craigslist"
+        ]
+      }
+    },
+    "/craigslist/search": {
+      "get": {
+        "description": "Searches one Craigslist area and category (or hub) and returns the first window of up to 360 matching postings with total_result_count, title, URL, posted time, price, location, coordinates and images, plus category-specific fields where the site serves them (job compensation and employer, car odometer). Filter by text, price range, images, posted today, title only, sort order, postal or lat and lon with a radius, and any category filter listed by craigslist_category_filters, which are passed as extra query parameters (for example bicycle_type=10 or purveyor=owner). applied_params shows which filters the site applied and ignored_params those it dropped. The site serves no cursor beyond the first 360 matches, so narrow a large result with filters.",
+        "operationId": "craigslist-search",
+        "parameters": [
+          {
+            "description": "Area slug from craigslist_areas",
+            "in": "query",
+            "name": "area",
+            "required": true,
+            "type": "string",
+            "x-example": "sfbay"
+          },
+          {
+            "description": "Category id from craigslist_categories or a hub name from craigslist_category_filters",
+            "in": "query",
+            "name": "category",
+            "required": true,
+            "type": "string",
+            "x-example": "bia"
+          },
+          {
+            "description": "Search text",
+            "in": "query",
+            "name": "q",
+            "type": "string",
+            "x-example": "road bike"
+          },
+          {
+            "description": "Sort order",
+            "enum": [
+              "date",
+              "dateoldest",
+              "rel",
+              "priceasc",
+              "pricedsc",
+              "dist"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string"
+          },
+          {
+            "description": "Minimum price",
+            "in": "query",
+            "minimum": 0,
+            "name": "min_price",
+            "type": "integer"
+          },
+          {
+            "description": "Maximum price",
+            "in": "query",
+            "minimum": 0,
+            "name": "max_price",
+            "type": "integer"
+          },
+          {
+            "description": "Only postings with images",
+            "in": "query",
+            "name": "has_pic",
+            "type": "boolean"
+          },
+          {
+            "description": "Only postings from today",
+            "in": "query",
+            "name": "posted_today",
+            "type": "boolean"
+          },
+          {
+            "description": "Search titles only",
+            "in": "query",
+            "name": "title_only",
+            "type": "boolean"
+          },
+          {
+            "description": "Postal or ZIP code to search around",
+            "in": "query",
+            "name": "postal",
+            "type": "string",
+            "x-example": "10001"
+          },
+          {
+            "description": "Radius in miles around postal or lat and lon",
+            "in": "query",
+            "maximum": 10000,
+            "minimum": 1,
+            "name": "search_distance",
+            "type": "integer"
+          },
+          {
+            "description": "Latitude to search around; requires lon",
+            "in": "query",
+            "name": "lat",
+            "type": "number"
+          },
+          {
+            "description": "Longitude to search around; requires lat",
+            "in": "query",
+            "name": "lon",
+            "type": "number"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/craigslist.searchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search Craigslist",
+        "tags": [
+          "craigslist"
+        ]
+      }
+    },
+    "/craigslist/suggest": {
+      "get": {
+        "description": "Completes a partial text with the Craigslist suggest API. type search returns search-box completions (optionally biased by area and category), type makemodel returns vehicle make and model completions (use with the auto_make_model filter of the vehicle categories), and type location returns places with their Craigslist area slug, city, region and postal code. Any other type is rejected.",
+        "operationId": "craigslist-suggest",
+        "parameters": [
+          {
+            "description": "Suggestion type",
+            "enum": [
+              "search",
+              "makemodel",
+              "location"
+            ],
+            "in": "query",
+            "name": "type",
+            "required": true,
+            "type": "string",
+            "x-example": "makemodel"
+          },
+          {
+            "description": "Partial text, 1 to 100 characters",
+            "in": "query",
+            "name": "q",
+            "required": true,
+            "type": "string",
+            "x-example": "hon"
+          },
+          {
+            "description": "Area slug from craigslist_areas to bias search and makemodel",
+            "in": "query",
+            "name": "area",
+            "type": "string",
+            "x-example": "sfbay"
+          },
+          {
+            "description": "Category id from craigslist_categories to bias search and makemodel",
+            "in": "query",
+            "name": "category",
+            "type": "string",
+            "x-example": "cta"
+          },
+          {
+            "description": "Latitude to bias location suggestions; requires lon",
+            "in": "query",
+            "name": "lat",
+            "type": "number"
+          },
+          {
+            "description": "Longitude to bias location suggestions; requires lat",
+            "in": "query",
+            "name": "lon",
+            "type": "number"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/craigslist.suggestResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Complete a Craigslist search term, vehicle or place",
+        "tags": [
+          "craigslist"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "craigslist"
+    }
+  ]
+}

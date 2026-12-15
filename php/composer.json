@@ -1,0 +1,44 @@
+{
+  "name": "crawlora/craigslist",
+  "description": "PHP client for Crawlora's hosted Craigslist API. Access classified listings, geographic discovery, category filters, and recent postings.",
+  "keywords": [
+    "crawlora",
+    "api-client",
+    "sdk",
+    "web-scraping",
+    "scraping-api",
+    "craigslist",
+    "craigslist-api",
+    "craigslist-scraper",
+    "craigslist-data",
+    "craigslist-classified-listings",
+    "craigslist-geographic-discovery",
+    "craigslist-category-filters",
+    "craigslist-recent-postings"
+  ],
+  "type": "library",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.1",
+    "ext-curl": "*",
+    "ext-json": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "Crawlora\\Craigslist\\": "src/Crawlora/Craigslist/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Crawlora\\Craigslist\\Tests\\": "tests/"
+    }
+  },
+  "scripts": {
+    "test": "php tests/client_test.php"
+  },
+  "homepage": "https://crawlora.net/?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=craigslist-php-homepage",
+  "support": {
+    "source": "https://github.com/Crawlora-org/crawlora-craigslist",
+    "docs": "https://github.com/Crawlora-org/crawlora-craigslist/blob/main/php/README.md"
+  }
+}

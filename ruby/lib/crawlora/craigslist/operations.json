@@ -1,0 +1,997 @@
+{
+  "platform": "craigslist",
+  "operationCount": 13,
+  "operationIds": [
+    "craigslist-areas",
+    "craigslist-categories",
+    "craigslist-category-counts",
+    "craigslist-category-filters",
+    "craigslist-hubs",
+    "craigslist-likely-categories",
+    "craigslist-locations",
+    "craigslist-nearby-postal",
+    "craigslist-new-postings",
+    "craigslist-new-postings-index",
+    "craigslist-posting",
+    "craigslist-search",
+    "craigslist-suggest"
+  ],
+  "methods": {
+    "areas": "craigslist-areas",
+    "categories": "craigslist-categories",
+    "category_counts": "craigslist-category-counts",
+    "category_filters": "craigslist-category-filters",
+    "hubs": "craigslist-hubs",
+    "likely_categories": "craigslist-likely-categories",
+    "locations": "craigslist-locations",
+    "nearby_postal": "craigslist-nearby-postal",
+    "new_postings": "craigslist-new-postings",
+    "new_postings_index": "craigslist-new-postings-index",
+    "posting": "craigslist-posting",
+    "search": "craigslist-search",
+    "suggest": "craigslist-suggest"
+  },
+  "operations": {
+    "craigslist-areas": {
+      "id": "craigslist-areas",
+      "method": "GET",
+      "path": "/craigslist/areas",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "group",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "US",
+            "Canada",
+            "Europe",
+            "Asia/Pacific/Middle East",
+            "Oceania",
+            "Latin America",
+            "Africa"
+          ]
+        },
+        {
+          "name": "region",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "q",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Geographic group",
+          "enum": [
+            "US",
+            "Canada",
+            "Europe",
+            "Asia/Pacific/Middle East",
+            "Oceania",
+            "Latin America",
+            "Africa"
+          ],
+          "in": "query",
+          "name": "group",
+          "type": "string"
+        },
+        {
+          "description": "State, province or country heading, case-insensitive",
+          "in": "query",
+          "name": "region",
+          "type": "string",
+          "x-example": "California"
+        },
+        {
+          "description": "Text that must appear in the area name or slug",
+          "in": "query",
+          "name": "q",
+          "type": "string",
+          "x-example": "york"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "craigslist-categories": {
+      "id": "craigslist-categories",
+      "method": "GET",
+      "path": "/craigslist/categories",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "area",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "sfbay",
+          "description": "Area slug from craigslist_areas",
+          "in": "query",
+          "name": "area",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "craigslist-category-counts": {
+      "id": "craigslist-category-counts",
+      "method": "GET",
+      "path": "/craigslist/category-counts",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "area",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "q",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "postal",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "lat",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "lon",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "search_distance",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "subarea",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Area slug from craigslist_areas",
+          "in": "query",
+          "name": "area",
+          "required": true,
+          "type": "string",
+          "x-example": "sfbay"
+        },
+        {
+          "description": "Search text to count matches for",
+          "in": "query",
+          "name": "q",
+          "required": true,
+          "type": "string",
+          "x-example": "bicycle"
+        },
+        {
+          "description": "Postal or ZIP code to count around",
+          "in": "query",
+          "name": "postal",
+          "type": "string",
+          "x-example": "10001"
+        },
+        {
+          "description": "Latitude to count around; requires lon",
+          "in": "query",
+          "name": "lat",
+          "type": "number"
+        },
+        {
+          "description": "Longitude to count around; requires lat",
+          "in": "query",
+          "name": "lon",
+          "type": "number"
+        },
+        {
+          "description": "Radius in miles around postal or lat and lon",
+          "in": "query",
+          "maximum": 10000,
+          "minimum": 1,
+          "name": "search_distance",
+          "type": "integer"
+        },
+        {
+          "description": "Subarea abbreviation from the subarea filter of craigslist_category_filters",
+          "in": "query",
+          "name": "subarea",
+          "type": "string",
+          "x-example": "nby"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "craigslist-category-filters": {
+      "id": "craigslist-category-filters",
+      "method": "GET",
+      "path": "/craigslist/category-filters",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "category",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "area",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Category id from craigslist_categories or a hub name",
+          "in": "query",
+          "name": "category",
+          "required": true,
+          "type": "string",
+          "x-example": "bia"
+        },
+        {
+          "default": "sfbay",
+          "description": "Area slug from craigslist_areas",
+          "in": "query",
+          "name": "area",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "craigslist-hubs": {
+      "id": "craigslist-hubs",
+      "method": "GET",
+      "path": "/craigslist/hubs",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "area",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Area slug from craigslist_areas",
+          "in": "query",
+          "name": "area",
+          "required": true,
+          "type": "string",
+          "x-example": "sfbay"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "craigslist-likely-categories": {
+      "id": "craigslist-likely-categories",
+      "method": "GET",
+      "path": "/craigslist/likely-categories",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "area",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "q",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Area slug from craigslist_areas",
+          "in": "query",
+          "name": "area",
+          "required": true,
+          "type": "string",
+          "x-example": "sfbay"
+        },
+        {
+          "description": "Search text to classify",
+          "in": "query",
+          "name": "q",
+          "required": true,
+          "type": "string",
+          "x-example": "bicycle"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "craigslist-locations": {
+      "id": "craigslist-locations",
+      "method": "GET",
+      "path": "/craigslist/locations",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "lat",
+          "in": "query",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "lon",
+          "in": "query",
+          "type": "number",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Latitude",
+          "in": "query",
+          "maximum": 90,
+          "minimum": -90,
+          "name": "lat",
+          "required": true,
+          "type": "number",
+          "x-example": 40.7
+        },
+        {
+          "description": "Longitude",
+          "in": "query",
+          "maximum": 180,
+          "minimum": -180,
+          "name": "lon",
+          "required": true,
+          "type": "number",
+          "x-example": -74
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "craigslist-nearby-postal": {
+      "id": "craigslist-nearby-postal",
+      "method": "GET",
+      "path": "/craigslist/nearby-postal",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "lat",
+          "in": "query",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "lon",
+          "in": "query",
+          "type": "number",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Latitude, -90 to 90",
+          "in": "query",
+          "name": "lat",
+          "required": true,
+          "type": "number",
+          "x-example": 37.7749
+        },
+        {
+          "description": "Longitude, -180 to 180",
+          "in": "query",
+          "name": "lon",
+          "required": true,
+          "type": "number",
+          "x-example": -122.4194
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "craigslist-new-postings": {
+      "id": "craigslist-new-postings",
+      "method": "GET",
+      "path": "/craigslist/new-postings",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "area",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "section",
+          "in": "query",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "bbb",
+            "ccc",
+            "eee",
+            "ggg",
+            "hhh",
+            "jjj",
+            "rrr",
+            "sss"
+          ]
+        },
+        {
+          "name": "date",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "days_ago",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Area slug from craigslist_areas",
+          "in": "query",
+          "name": "area",
+          "required": true,
+          "type": "string",
+          "x-example": "sfbay"
+        },
+        {
+          "description": "Feed section: bbb services, ccc community, eee event calendar, ggg gigs, hhh housing, jjj jobs, rrr resumes, sss for sale",
+          "enum": [
+            "bbb",
+            "ccc",
+            "eee",
+            "ggg",
+            "hhh",
+            "jjj",
+            "rrr",
+            "sss"
+          ],
+          "in": "query",
+          "name": "section",
+          "required": true,
+          "type": "string",
+          "x-example": "sss"
+        },
+        {
+          "description": "Feed day, YYYY-MM-DD (UTC), within the window craigslist_new_postings_index returns; required unless days_ago is set",
+          "in": "query",
+          "name": "date",
+          "type": "string",
+          "x-example": "2026-11-28"
+        },
+        {
+          "description": "Alternative to date: the UTC day this many days ago (0 is today and still filling); pass date or days_ago, not both",
+          "in": "query",
+          "maximum": 29,
+          "minimum": 0,
+          "name": "days_ago",
+          "type": "integer"
+        },
+        {
+          "default": 100,
+          "description": "Postings to return",
+          "in": "query",
+          "maximum": 1000,
+          "minimum": 1,
+          "name": "limit",
+          "type": "integer"
+        },
+        {
+          "default": 0,
+          "description": "Postings to skip; use next_offset to page",
+          "in": "query",
+          "maximum": 24999,
+          "minimum": 0,
+          "name": "offset",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "craigslist-new-postings-index": {
+      "id": "craigslist-new-postings-index",
+      "method": "GET",
+      "path": "/craigslist/new-postings/index",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "days_ago",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "area",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "section",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "bbb",
+            "ccc",
+            "eee",
+            "ggg",
+            "hhh",
+            "jjj",
+            "rrr",
+            "sss"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": 0,
+          "description": "Daily index to read, 0 (today) to 29",
+          "in": "query",
+          "maximum": 29,
+          "minimum": 0,
+          "name": "days_ago",
+          "type": "integer"
+        },
+        {
+          "description": "Area slug from craigslist_areas; keeps only that area's files",
+          "in": "query",
+          "name": "area",
+          "type": "string",
+          "x-example": "sfbay"
+        },
+        {
+          "description": "Feed section; keeps only that section's files",
+          "enum": [
+            "bbb",
+            "ccc",
+            "eee",
+            "ggg",
+            "hhh",
+            "jjj",
+            "rrr",
+            "sss"
+          ],
+          "in": "query",
+          "name": "section",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "craigslist-posting": {
+      "id": "craigslist-posting",
+      "method": "GET",
+      "path": "/craigslist/posting",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "url",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "slug",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "uuid",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "A craigslist.org posting URL from craigslist_search; use this or slug and uuid",
+          "in": "query",
+          "name": "url",
+          "type": "string",
+          "x-example": "https://www.craigslist.org/view/d/santa-rosa-vintage-stumpjumper/57NdefX5WqR5MLB4YfdWWU"
+        },
+        {
+          "description": "Posting slug from craigslist_search; give with uuid",
+          "in": "query",
+          "name": "slug",
+          "type": "string"
+        },
+        {
+          "description": "Posting uuid from craigslist_search; give with slug",
+          "in": "query",
+          "name": "uuid",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "craigslist-search": {
+      "id": "craigslist-search",
+      "method": "GET",
+      "path": "/craigslist/search",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "area",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "category",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "q",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "date",
+            "dateoldest",
+            "rel",
+            "priceasc",
+            "pricedsc",
+            "dist"
+          ]
+        },
+        {
+          "name": "min_price",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "max_price",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "has_pic",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "posted_today",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "title_only",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "postal",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "search_distance",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "lat",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "lon",
+          "in": "query",
+          "type": "number"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Area slug from craigslist_areas",
+          "in": "query",
+          "name": "area",
+          "required": true,
+          "type": "string",
+          "x-example": "sfbay"
+        },
+        {
+          "description": "Category id from craigslist_categories or a hub name from craigslist_category_filters",
+          "in": "query",
+          "name": "category",
+          "required": true,
+          "type": "string",
+          "x-example": "bia"
+        },
+        {
+          "description": "Search text",
+          "in": "query",
+          "name": "q",
+          "type": "string",
+          "x-example": "road bike"
+        },
+        {
+          "description": "Sort order",
+          "enum": [
+            "date",
+            "dateoldest",
+            "rel",
+            "priceasc",
+            "pricedsc",
+            "dist"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string"
+        },
+        {
+          "description": "Minimum price",
+          "in": "query",
+          "minimum": 0,
+          "name": "min_price",
+          "type": "integer"
+        },
+        {
+          "description": "Maximum price",
+          "in": "query",
+          "minimum": 0,
+          "name": "max_price",
+          "type": "integer"
+        },
+        {
+          "description": "Only postings with images",
+          "in": "query",
+          "name": "has_pic",
+          "type": "boolean"
+        },
+        {
+          "description": "Only postings from today",
+          "in": "query",
+          "name": "posted_today",
+          "type": "boolean"
+        },
+        {
+          "description": "Search titles only",
+          "in": "query",
+          "name": "title_only",
+          "type": "boolean"
+        },
+        {
+          "description": "Postal or ZIP code to search around",
+          "in": "query",
+          "name": "postal",
+          "type": "string",
+          "x-example": "10001"
+        },
+        {
+          "description": "Radius in miles around postal or lat and lon",
+          "in": "query",
+          "maximum": 10000,
+          "minimum": 1,
+          "name": "search_distance",
+          "type": "integer"
+        },
+        {
+          "description": "Latitude to search around; requires lon",
+          "in": "query",
+          "name": "lat",
+          "type": "number"
+        },
+        {
+          "description": "Longitude to search around; requires lat",
+          "in": "query",
+          "name": "lon",
+          "type": "number"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "craigslist-suggest": {
+      "id": "craigslist-suggest",
+      "method": "GET",
+      "path": "/craigslist/suggest",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "type",
+          "in": "query",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "search",
+            "makemodel",
+            "location"
+          ]
+        },
+        {
+          "name": "q",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "area",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "category",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "lat",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "lon",
+          "in": "query",
+          "type": "number"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Suggestion type",
+          "enum": [
+            "search",
+            "makemodel",
+            "location"
+          ],
+          "in": "query",
+          "name": "type",
+          "required": true,
+          "type": "string",
+          "x-example": "makemodel"
+        },
+        {
+          "description": "Partial text, 1 to 100 characters",
+          "in": "query",
+          "name": "q",
+          "required": true,
+          "type": "string",
+          "x-example": "hon"
+        },
+        {
+          "description": "Area slug from craigslist_areas to bias search and makemodel",
+          "in": "query",
+          "name": "area",
+          "type": "string",
+          "x-example": "sfbay"
+        },
+        {
+          "description": "Category id from craigslist_categories to bias search and makemodel",
+          "in": "query",
+          "name": "category",
+          "type": "string",
+          "x-example": "cta"
+        },
+        {
+          "description": "Latitude to bias location suggestions; requires lon",
+          "in": "query",
+          "name": "lat",
+          "type": "number"
+        },
+        {
+          "description": "Longitude to bias location suggestions; requires lat",
+          "in": "query",
+          "name": "lon",
+          "type": "number"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}
